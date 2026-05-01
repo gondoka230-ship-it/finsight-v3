@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Expenses — FinSight</title><link rel="stylesheet" href="/static/css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head><body>
+<nav class="topnav">
+  <div class="brand">💰 FinSight</div>
+  <a href="/">Dashboard</a><a href="/portfolio">Portfolio</a>
+  <a href="/expenses" class="active">Expenses</a><a href="/goals">Goals</a><a href="/agents">AI Agents</a>
+</nav>
+<div class="container">
+  <div class="section-title">💸 Expense Tracking</div>
+  <div class="grid-2">
+    <div class="card">
+      <h2>Budget by Category</h2>
+      {% for e in expenses %}
+      <div class="expense-row">
+        <div class="expense-icon">{{ e.icon }}</div>
+        <div class="expense-info">
+          <div class="expense-cat">{{ e.category }}</div>
+          <div class="bar-container" style="height:12px">
+            <div class="bar-fill {{ 'bar-emerald' if e.spent/e.budget < 0.8 else 'bar-gold' if e.spent/e.budget < 1 else 'bar-red' }}" style="width:{{ [e.spent/e.budget*100, 100]|min }}%"></div>
+          </div>
+        </div>
+        <div class="expense-nums">
+          <div style="font-weight:600">${{ "{:,.0f}".format(e.spent) }}</div>
+          <div style="color:var(--muted);font-size:0.8rem">of ${{ "{:,.0f}".format(e.budget) }}</div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    <div class="card">
+      <h2>Recent Transactions</h2>
+      <table>
+        <tr><th>Date</th><th>Description</th><th>Category</th><th>Amount</th></tr>
+        {% for t in transactions %}
+        <tr>
+          <td style="font-size:0.85rem">{{ t.date }}</td><td>{{ t.desc }}</td>
+          <td><span class="badge badge-active">{{ t.category }}</span></td>
+          <td class="{{ 'positive' if t.amount > 0 else 'negative' }}" style="font-weight:600">${{ "{:,.2f}".format(t.amount) }}</td>
+        </tr>
+        {% endfor %}
+      </table>
+    </div>
+  </div>
+</div></body></html>

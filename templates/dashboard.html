@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FinSight — Personal Finance Intelligence</title>
+<link rel="stylesheet" href="/static/css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head><body>
+<nav class="topnav">
+  <div class="brand">💰 FinSight</div>
+  <a href="/" class="active">Dashboard</a>
+  <a href="/portfolio">Portfolio</a>
+  <a href="/expenses">Expenses</a>
+  <a href="/goals">Goals</a>
+  <a href="/agents">AI Agents</a>
+  <div class="spacer"></div>
+  <div class="net-worth">Net Worth: <span>${{ "{:,.0f}".format(net_worth) }}</span></div>
+</nav>
+<div class="container">
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="label">Portfolio Value</div>
+      <div class="value" style="color:var(--emerald)">${{ "{:,.0f}".format(portfolio.total_value) }}</div>
+      <div class="change up">▲ {{ portfolio.gain_pct }}% all time</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">Monthly Budget</div>
+      <div class="value">${{ "{:,.0f}".format(total_budget) }}</div>
+      <div class="change {{ 'up' if total_spent < total_budget else 'down' }}">{{ "{:.0f}".format(total_spent/total_budget*100) }}% used</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">Total Gain/Loss</div>
+      <div class="value {{ 'positive' if portfolio.total_gain > 0 else 'negative' }}">${{ "{:,.0f}".format(portfolio.total_gain) }}</div>
+      <div class="change up">▲ {{ portfolio.gain_pct }}%</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">AI Agent Runs</div>
+      <div class="value" style="color:var(--gold)">{{ "{:,}".format(sum(a["runs"] for a in agents)) }}</div>
+      <div class="change">{{ agents|length }} agents active</div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h2>📈 Portfolio Holdings</h2>
+      {% for h in portfolio.holdings[:6] %}
+      <div class="holding-row">
+        <div class="holding-sym">{{ h.symbol }}</div>
+        <div class="holding-name">{{ h.name }} · {{ h.shares }} shares</div>
+        <div class="holding-value">${{ "{:,.0f}".format(h.shares * h.current) }}</div>
+        <div class="holding-pnl {{ 'positive' if h.current > h.avg_cost else 'negative' }}">
+          {{ "{:+.1f}".format((h.current - h.avg_cost) / h.avg_cost * 100) }}%
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    <div class="card">
+      <h2>💸 Budget Overview</h2>
+      {% for e in expenses %}
+      <div class="expense-row">
+        <div class="expense-icon">{{ e.icon }}</div>
+        <div class="expense-info">
+          <div class="expense-cat">{{ e.category }}</div>
+          <div class="bar-container">
+            <div class="bar-fill {{ 'bar-emerald' if e.spent/e.budget < 0.8 else 'bar-gold' if e.spent/e.budget < 1 else 'bar-red' }}" style="width:{{ [e.spent/e.budget*100, 100]|min }}%"></div>
+          </div>
+        </div>
+        <div class="expense-nums">${{ "{:,.0f}".format(e.spent) }} / ${{ "{:,.0f}".format(e.budget) }}</div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h2>🏦 Recent Transactions</h2>
+      <table>
+        <tr><th>Date</th><th>Description</th><th>Category</th><th>Amount</th></tr>
+        {% for t in transactions %}
+        <tr>
+          <td>{{ t.date }}</td><td>{{ t.desc }}</td><td>{{ t.category }}</td>
+          <td class="{{ 'positive' if t.amount > 0 else 'negative' }}">{{ "${:,.2f}".format(t.amount) }}</td>
+        </tr>
+        {% endfor %}
+      </table>
+    </div>
+    <div class="card">
+      <h2>🤖 AI Agents</h2>
+      {% for a in agents %}
+      <div class="agent-card">
+        <div class="agent-header">
+          <div class="agent-name">{{ a.name }}</div>
+          <span class="badge {{ 'badge-active' if a.status == 'active' else 'badge-idle' }}">{{ a.status }}</span>
+        </div>
+        <div class="agent-desc">{{ a.desc }}</div>
+        <div class="agent-stats">
+          <div>Runs: <span>{{ "{:,}".format(a.runs) }}</span></div>
+          <div>Tokens: <span>{{ a.tokens }}</span></div>
+          <div>Model: <span>{{ a.model }}</span></div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+</body></html>
