@@ -16,14 +16,14 @@
       <div class="goal-header">
         <div><span class="goal-icon">{{ g.icon }}</span> <strong style="font-size:1.1rem;margin-left:0.5rem">{{ g.name }}</strong></div>
         <div class="goal-amounts">
-          <div class="current">${{ "{:,.0f}".format(g.current) }}</div>
-          <div class="target">of ${{ "{:,.0f}".format(g.target) }}</div>
+          <div class="current">{{ "$" + g.current|fmt }}</div>
+          <div class="target">of {{ "$" + g.target|fmt }}</div>
         </div>
       </div>
       <div class="bar-container" style="height:14px;margin-top:1rem">
         <div class="bar-fill bar-emerald" style="width:{{ g.current/g.target*100 }}%"></div>
       </div>
-      <div class="goal-pct">{{ "{:.0f}".format(g.current/g.target*100) }}% complete · ${{ "{:,.0f}".format(g.target - g.current) }} remaining</div>
+      <div class="goal-pct">{{ (g.current/g.target*100)|fmt("{:.0f}") }}% complete · {{ "$" + (g.target - g.current)|fmt }} remaining</div>
     </div>
     {% endfor %}
   </div>

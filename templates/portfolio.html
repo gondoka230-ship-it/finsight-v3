@@ -8,14 +8,14 @@
   <a href="/">Dashboard</a><a href="/portfolio" class="active">Portfolio</a>
   <a href="/expenses">Expenses</a><a href="/goals">Goals</a><a href="/agents">AI Agents</a>
   <div class="spacer"></div>
-  <div class="net-worth">Portfolio: <span>${{ "{:,.0f}".format(portfolio.total_value) }}</span></div>
+  <div class="net-worth">Portfolio: <span>{{ "$" + portfolio.total_value|fmt }}</span></div>
 </nav>
 <div class="container">
   <div class="section-title">📈 Investment Portfolio</div>
   <div class="stats-row">
-    <div class="stat-card"><div class="label">Total Value</div><div class="value" style="color:var(--emerald)">${{ "{:,.0f}".format(portfolio.total_value) }}</div></div>
-    <div class="stat-card"><div class="label">Total Cost Basis</div><div class="value">${{ "{:,.0f}".format(portfolio.total_cost) }}</div></div>
-    <div class="stat-card"><div class="label">Unrealized P&L</div><div class="value {{ 'positive' if portfolio.total_gain > 0 else 'negative' }}">${{ "{:,.0f}".format(portfolio.total_gain) }}</div></div>
+    <div class="stat-card"><div class="label">Total Value</div><div class="value" style="color:var(--emerald)">{{ "$" + portfolio.total_value|fmt }}</div></div>
+    <div class="stat-card"><div class="label">Total Cost Basis</div><div class="value">{{ "$" + portfolio.total_cost|fmt }}</div></div>
+    <div class="stat-card"><div class="label">Unrealized P&L</div><div class="value {{ 'positive' if portfolio.total_gain > 0 else 'negative' }}">{{ "$" + portfolio.total_gain|fmt }}</div></div>
     <div class="stat-card"><div class="label">Return</div><div class="value" style="color:var(--emerald)">{{ portfolio.gain_pct }}%</div></div>
   </div>
   <div class="grid-2">
@@ -27,8 +27,8 @@
         <tr>
           <td style="color:var(--emerald);font-weight:700">{{ h.symbol }}</td>
           <td>{{ h.name }}</td><td>{{ h.shares }}</td>
-          <td>${{ "%.2f"|format(h.avg_cost) }}</td><td>${{ "%.2f"|format(h.current) }}</td>
-          <td style="font-weight:600">${{ "{:,.0f}".format(h.shares * h.current) }}</td>
+          <td>{{ "$" + "%.2f"|format(h.avg_cost) }}</td><td>{{ "$" + "%.2f"|format(h.current) }}</td>
+          <td style="font-weight:600">{{ "$" + (h.shares * h.current)|fmt }}</td>
           <td class="{{ 'positive' if h.current > h.avg_cost else 'negative' }}">{{ "{:+.1f}".format((h.current-h.avg_cost)/h.avg_cost*100) }}%</td>
         </tr>
         {% endfor %}
@@ -40,8 +40,8 @@
       <div class="holding-row">
         <div class="holding-sym" style="width:auto">{{ sector }}</div>
         <div class="holding-name"><div class="bar-container"><div class="bar-fill bar-emerald" style="width:{{ val/portfolio.total_value*100 }}%"></div></div></div>
-        <div class="holding-value">${{ "{:,.0f}".format(val) }}</div>
-        <div class="holding-pnl">{{ "{:.1f}".format(val/portfolio.total_value*100) }}%</div>
+        <div class="holding-value">{{ "$" + val|fmt }}</div>
+        <div class="holding-pnl">{{ (val/portfolio.total_value*100)|fmt("{:.1f}") }}%</div>
       </div>
       {% endfor %}
     </div>

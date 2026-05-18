@@ -4,6 +4,20 @@ from datetime import datetime, timedelta
 
 app = Flask(__name__)
 
+@app.template_filter("fmt")
+def fmt_filter(value, fmt="{:,.0f}"):
+    try:
+        return fmt.format(value)
+    except:
+        return value
+
+@app.template_filter("pct")
+def pct_filter(value, total):
+    try:
+        return round(value / total * 100, 1)
+    except:
+        return 0
+
 # Portfolio data
 PORTFOLIO = [
     {"symbol": "AAPL", "name": "Apple Inc.", "shares": 150, "avg_cost": 142.50, "current": 189.84, "sector": "Technology"},
@@ -72,7 +86,9 @@ def dashboard():
     portfolio = calc_portfolio()
     total_budget = sum(e["budget"] for e in EXPENSES)
     total_spent = sum(e["spent"] for e in EXPENSES)
+    total_runs = sum(a["runs"] for a in AGENTS)
     return render_template("dashboard.html",
+        total_runs=total_runs,
         portfolio=portfolio,
         expenses=EXPENSES,
         goals=GOALS,

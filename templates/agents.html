@@ -11,7 +11,7 @@
 <div class="container">
   <div class="section-title">🤖 AI Financial Agents</div>
   <div class="stats-row">
-    <div class="stat-card"><div class="label">Total Runs</div><div class="value" style="color:var(--emerald)">{{ "{:,}".format(sum(a.runs for a in agents)) }}</div></div>
+    <div class="stat-card"><div class="label">Total Runs</div><div class="value" style="color:var(--emerald)">{{ "{:,}".format(agents|sum(attribute='runs')) }}</div></div>
     <div class="stat-card"><div class="label">Total Tokens</div><div class="value" style="color:var(--gold)">21.5M</div></div>
     <div class="stat-card"><div class="label">Active Agents</div><div class="value">{{ agents|selectattr('status','equalto','active')|list|length }}</div></div>
     <div class="stat-card"><div class="label">Daily Cost</div><div class="value">$4.20</div></div>

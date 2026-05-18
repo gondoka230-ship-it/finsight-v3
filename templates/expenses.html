@@ -23,8 +23,8 @@
           </div>
         </div>
         <div class="expense-nums">
-          <div style="font-weight:600">${{ "{:,.0f}".format(e.spent) }}</div>
-          <div style="color:var(--muted);font-size:0.8rem">of ${{ "{:,.0f}".format(e.budget) }}</div>
+          <div style="font-weight:600">{{ "$" + e.spent|fmt }}</div>
+          <div style="color:var(--muted);font-size:0.8rem">of {{ "$" + e.budget|fmt }}</div>
         </div>
       </div>
       {% endfor %}
@@ -37,7 +37,7 @@
         <tr>
           <td style="font-size:0.85rem">{{ t.date }}</td><td>{{ t.desc }}</td>
           <td><span class="badge badge-active">{{ t.category }}</span></td>
-          <td class="{{ 'positive' if t.amount > 0 else 'negative' }}" style="font-weight:600">${{ "{:,.2f}".format(t.amount) }}</td>
+          <td class="{{ 'positive' if t.amount > 0 else 'negative' }}" style="font-weight:600">{{ "$" + t.amount|fmt("{:,.2f}") }}</td>
         </tr>
         {% endfor %}
       </table>
